@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=320, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>MIT Dashboard – ULTRA INLINE (No Blocks)</title>
+  <style>
+    :root{ --bg:#f7f9fc; --h1:#334155; --h2:#0ea5e9; --card:#fff; --text:#0f172a; --muted:#64748b; --accent:#0ea5e9; --radius:14px; --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif; --font-size:16px }
+    *{box-sizing:border-box; -webkit-tap-highlight-color: rgba(0,0,0,0)} html,body{margin:0;padding:0;height:100%;overflow:hidden}
+    body{display:flex;justify-content:center;background:var(--bg);font-family:var(--font);font-size:var(--font-size)}
+    .phone{position:fixed;inset:0;margin:auto;width:320px;height:650px;background:var(--bg);overflow:hidden;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.15);display:flex;flex-direction:column}
+    .header{position:relative;padding:18px 16px 16px;color:#fff}
+    .header::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--h1),var(--h2));z-index:0}
+    .header .wrap{position:relative;z-index:1}.title{font-weight:800;letter-spacing:.4px}.username{font-size:20px;font-weight:700;margin-top:2px}
+    .content{flex:1;overflow:auto;padding:12px 14px 16px}
+    .section-title{font-size:15px;font-weight:700;color:var(--text);margin:8px 2px 10px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .card-btn{display:block;color:var(--text);background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.08);border:none;text-align:center}
+    .icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin:0 auto 6px;color:#fff}
+    .ic1{background:linear-gradient(135deg,#334155,#0ea5e9)} .ic2{background:linear-gradient(135deg,#f093fb,#f5576c)}
+    .ic3{background:linear-gradient(135deg,#4facfe,#00f2fe)} .ic4{background:linear-gradient(135deg,#43e97b,#38f9d7)}
+    .ic5{background:linear-gradient(135deg,#fb7185,#f43f5e)} .ic6{background:linear-gradient(135deg,#22c55e,#10b981)}
+    .view{display:none}.view.active{display:block}
+    .card{background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.08);color:var(--text)}
+    .muted{color:var(--muted)} .btn{display:inline-block;border:none;border-radius:10px;padding:10px 12px;background:var(--h1);color:#fff;font-weight:700;cursor:pointer}
+    .btn.alt{background:var(--h2)} .btn.ghost{background:transparent;border:1px solid #2563eb;color:#2563eb} .btn.small{padding:6px 10px;border-radius:8px;font-size:12px}
+    .row{display:flex;justify-content:space-between;align-items:center} .row-gap{display:flex;gap:8px;flex-wrap:wrap}
+    input,select,textarea,button{font-family:inherit;font-size:inherit}
+    input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #e5e7eb;background:transparent;color:var(--text)}
+    .list{margin-top:8px;max-height:210px;overflow:auto} .item{padding:8px;border-radius:10px;border:1px solid #e5e7eb;margin-bottom:8px}
+    .progress{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden}.bar{height:100%;width:0;background:var(--accent)}
+    .pill{font-size:11px;padding:2px 8px;border-radius:999px;background:#e2e8f0;color:#0f172a}.strike{text-decoration:line-through;color:var(--muted)}
+    .toast-wrap{position:absolute;left:0;right:0;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+    .toast{background:#111827;color:#fff;padding:10px 12px;border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.25);opacity:.98;max-width:280px;transition:opacity .3s, transform .3s}
+    /* Calendar */
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .cal-cell{background:#fff;border:1px solid #e5e7eb;border-radius:8px;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:12px}
+    .cal-head{font-weight:700;background:#f1f5f9}
+    .cal-today{border-color:#0ea5e9;box-shadow:0 0 0 2px rgba(14,165,233,.2) inset}
+  </style>
+</head>
+<body onload="init()">
+  <div class="phone">
+    <div class="header"><div class="wrap"><div class="title">Dashboard</div><div class="username" id="userName">Welcome User</div></div></div>
+    <div class="content">
+      <div class="section-title">Quick Actions</div>
+      <div class="grid">
+        <button class="card-btn" type="button" onclick="switchView('chat')"><div class="icon ic1">💬</div><div>Chat Bot</div></button>
+        <button class="card-btn" type="button" onclick="switchView('sleep')"><div class="icon ic2">🌙</div><div>Sleep Log</div></button>
+        <button class="card-btn" type="button" onclick="switchView('hydration')"><div class="icon ic6">💧</div><div>Hydration</div></button>
+        <button class="card-btn" type="button" onclick="switchView('todo')"><div class="icon ic3">📝</div><div>To‑Do & Reminders</div></button>
+        <button class="card-btn" type="button" onclick="switchView('calendar')"><div class="icon ic4">📆</div><div>Calendar</div></button>
+        <button class="card-btn" type="button" onclick="switchView('settings')"><div class="icon ic5">⚙️</div><div>App Settings</div></button>
+      </div>
+
+      <!-- CHAT -->
+      <div id="view-chat" class="view active" style="margin-top:12px">
+        <div class="card">
+          <strong>Chat Bot</strong>
+          <p class="muted" style="margin:6px 0 10px">Tap a button to get a random joke or study tip.</p>
+          <div class="row-gap">
+            <button class="btn small" type="button" onclick="showRandom('joke')">Tell me a Joke</button>
+            <button class="btn small alt" type="button" onclick="showRandom('tip')">Give a Study Tip</button>
+          </div>
+          <div id="chatOutput" class="item" style="margin-top:10px">👋 Hi! I'm ready.</div>
+        </div>
+      </div>
+
+      <!-- SLEEP -->
+      <div id="view-sleep" class="view" style="margin-top:12px">
+        <div class="card">
+          <strong>Sleep Log</strong>
+          <div class="row-gap">
+            <div style="flex:1"><label class="muted">Bedtime</label><input type="datetime-local" id="sleepBed"/></div>
+            <div style="flex:1"><label class="muted">Wake time</label><input type="datetime-local" id="sleepWake"/></div>
+          </div>
+          <div class="row-gap" style="margin-top:8px">
+            <div style="flex:1"><label class="muted">Quality (1-5)</label>
+              <select id="sleepQuality"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+            <div style="flex:2"><label class="muted">Notes</label><input id="sleepNotes" placeholder="e.g., late coffee"/></div>
+          </div>
+          <div class="row-gap" style="margin-top:8px">
+            <button class="btn" type="button" onclick="saveSleep()">Save Entry</button>
+            <button class="btn ghost" type="button" onclick="clearSleep()">Clear All</button>
+          </div>
+          <div class="list" id="sleepList"></div>
+          <div class="item" id="sleepStats" style="background:#f1f5f9">Total hrs (last 7 entries): <b>0.0</b></div>
+        </div>
+      </div>
+
+      <!-- HYDRATION -->
+      <div id="view-hydration" class="view" style="margin-top:12px">
+        <div class="card">
+          <strong>Hydration Monitor</strong>
+          <div class="row-gap">
+            <div style="flex:1"><label class="muted">Daily Goal (ml)</label><input id="waterGoal" type="number" min="0" step="50"/></div>
+            <div style="align-self:flex-end"><button class="btn small" type="button" onclick="setGoal()">Set Goal</button></div>
+          </div>
+          <div class="progress" style="margin:10px 0"><div class="bar" id="waterBar"></div></div>
+          <div class="row" style="color:var(--text);margin-bottom:8px"><div>Today: <b id="waterNow">0</b> / <span id="waterGoalText">0</span> ml</div><button class="btn small ghost" type="button" onclick="resetWater()">Reset</button></div>
+          <div class="row-gap"><button class="btn small" type="button" onclick="addWater(150)">+150 ml</button><button class="btn small" type="button" onclick="addWater(250)">+250 ml</button><button class="btn small" type="button" onclick="addWater(500)">+500 ml</button></div>
+        </div>
+      </div>
+
+      <!-- TODO -->
+      <div id="view-todo" class="view" style="margin-top:12px">
+        <div class="card">
+          <strong>To‑Do & Reminders</strong>
+          <div class="row-gap">
+            <input id="todoTitle" placeholder="Task title (required)"/>
+            <input id="todoDue" type="datetime-local"/>
+            <input id="todoEvery" type="number" min="1" step="1" placeholder="Remind every (min)"/>
+            <input id="todoNotes" placeholder="Notes (optional)"/>
+            <label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="todoStar"/> Star</label>
+            <button class="btn" type="button" onclick="addTask()">Add Task</button>
+          </div>
+          <div class="list" id="todoList"></div>
+          <div class="row" style="margin-top:6px">
+            <span class="muted" id="todoSummary">0 tasks</span>
+            <div class="row-gap"><button class="btn small ghost" type="button" onclick="clearDone()">Clear Completed</button><button class="btn small ghost" type="button" onclick="clearAllTasks()">Clear All</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALENDAR (Alternative) -->
+      <div id="view-calendar" class="view" style="margin-top:12px">
+        <div class="card">
+          <strong>Calendar</strong>
+          <div class="row" style="margin:6px 0 10px">
+            <button class="btn small" type="button" onclick="shiftMonth(-1)">◀ Prev</button>
+            <div id="calTitle" class="muted"></div>
+            <button class="btn small" type="button" onclick="shiftMonth(1)">Next ▶</button>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+        </div>
+        <div class="card" style="margin-top:8px">
+          <strong>Add Event</strong>
+          <div class="row-gap">
+            <input id="evtDate" type="date"/>
+            <input id="evtText" placeholder="Event text"/>
+            <button class="btn" type="button" onclick="addEvent()">Add</button>
+          </div>
+          <div class="list" id="evtList"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="view-settings" class="view" style="margin-top:12px">
+        <div class="card">
+          <strong>App Settings</strong>
+          <div><label class="muted">Theme</label>
+            <select id="themeSel"><option value="light">Light</option><option value="dark">Dark</option><option value="purple">Purple</option></select>
+          </div>
+          <div style="margin-top:8px"><label class="muted">Font Size</label>
+            <select id="fontSizeSel"><option value="14">Small</option><option value="16" selected>Medium</option><option value="18">Large</option><option value="20">X‑Large</option></select>
+          </div>
+          <div style="margin-top:8px"><label class="muted">Font Style (10 options)</label>
+            <select id="fontSel">
+              <option value="system">System Default</option><option value="serif">Serif (Georgia)</option><option value="mono">Monospace</option><option value="inter">Inter/Segoe UI</option><option value="poppins">Poppins/SF Pro</option><option value="osans">Open Sans/Arial</option><option value="nunito">Nunito/Verdana</option><option value="robotoslab">Roboto Slab/Cambria</option><option value="merriweather">Merriweather/Times</option><option value="sourcesans">Source Sans/Helvetica</option>
+            </select>
+          </div>
+          <div class="row-gap" style="margin-top:8px"><button class="btn" type="button" onclick="saveSettings()">Save</button><button class="btn ghost" type="button" onclick="resetSettings()">Reset</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+  </div>
+
+  <script>
+    /* Storage helpers with cookie fallback */
+    function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ var m=document.cookie.match(new RegExp('(?:^|; )'+encodeURIComponent(k)+'=([^;]*)')); return m? decodeURIComponent(m[1]) : null; } }
+    function storeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){ document.cookie = encodeURIComponent(k)+'='+encodeURIComponent(v)+'; path=/; max-age='+(3600*24*365); } }
+
+    function byId(id){ return document.getElementById(id); }
+    function showToast(msg){ var w=byId('toastWrap'); var d=document.createElement('div'); d.className='toast'; d.textContent=msg; w.appendChild(d); setTimeout(function(){ d.style.opacity='0'; d.style.transform='translateY(6px)'; }, 2000); setTimeout(function(){ if(d.parentNode){ d.parentNode.removeChild(d);} }, 2600); }
+    function switchView(name){ var v=document.getElementsByClassName('view'); for(var i=0;i<v.length;i++){ v[i].className='view'; } var el=byId('view-'+name); if(el){ el.className='view active'; }}
+    function escapeHTML(s){ return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]}); }
+
+    /* Chat */
+    var jokes=["Why did the math book look sad? It had too many problems!","Parallel lines have so much in common. It’s a shame they’ll never meet.","Why don’t scientists trust atoms? Because they make up everything!","I told my computer I needed a break, and it said ‘No problem— I’ll go to sleep.’","Why was 6 afraid of 7? Because 7 8 9!","What do you call fake spaghetti? An impasta!","Why did the student eat his homework? The teacher said it was a piece of cake!","What do you call cheese that isn’t yours? Nacho cheese!","Why did the scarecrow win an award? He was outstanding in his field!","Why can’t you trust stairs? They’re always up to something.","How does a penguin build its house? Igloos it together.","Why did the computer go to the doctor? It caught a virus!","I would tell you a construction pun, but I’m still working on it.","Why are ghosts bad liars? Because they are too transparent.","Why did the bicycle fall over? It was two-tired.","Why did the tomato blush? It saw the salad dressing!","How do you organize a space party? You planet.","What do you call a sleeping bull? A bulldozer.","Why don’t programmers like nature? It has too many bugs.","What do you call a bear with no teeth? A gummy bear.","Why was the computer cold? It left its Windows open.","What do you call a fish wearing a bowtie? Sofishticated.","Why did the cookie go to the hospital? It felt crummy.","What’s orange and sounds like a parrot? A carrot.","Why did the golfer bring two pairs of pants? In case he got a hole in one.","How do you make a tissue dance? Put a little boogie in it.","Why did the music teacher go to jail? She got caught with too many sharp objects.","What do you call an alligator in a vest? An investigator.","What did one wall say to the other? I’ll meet you at the corner.","Why did the picture go to jail? It was framed.","What do you call a dinosaur with an extensive vocabulary? A thesaurus.","Why don’t eggs tell jokes? They’d crack each other up.","What do you call a pile of cats? A meowtain.","Why did the student bring a ladder to school? Because they were going to high school.","Why don’t skeletons fight each other? They don’t have the guts.","How do you catch a squirrel? Climb a tree and act like a nut.","What do you call a cow with no legs? Ground beef.","Why was the broom late? It swept in.","What do you call a can opener that doesn’t work? A can’t opener.","Why did the belt get arrested? For holding up a pair of pants.","Why did the computer show up at work late? It had a hard drive.","What do you call a boomerang that doesn’t come back? A stick.","Why can’t a nose be 12 inches long? Then it would be a foot.","What do you get when you cross a snowman and a vampire? Frostbite.","Why did the smartphone need glasses? It lost all its contacts.","What did the ocean say to the beach? Nothing, it just waved.","What do you call a factory that makes okay products? A satisfactory.","Why was the math lecture so long? The professor kept going off on a tangent.","What’s a computer’s favorite snack? Microchips.","Why did the physics book look nervous? Too much pressure!"];
+    var tips=["Study in short focused bursts (25–30 min) with 5 min breaks.","Teach a concept to someone else to test your understanding.","Summarize each chapter in 5 bullet points.","Write flashcards for tough terms and review daily.","Do past papers under timed conditions.","Turn headings into questions and answer them.","Space your revision—don’t cram the night before.","Sleep 7–9 hours; memory forms during sleep.","Use the Feynman technique: explain simply.","Study at the same time every day to build habit.","Remove phone distractions for 30 minutes at a time.","Set one clear goal per session (e.g., 10 problems).","Highlight sparingly, then convert highlights to notes.","Use active recall: close the book and write what you remember.","Turn big tasks into smaller steps with deadlines.","Make your own examples to check understanding.","If stuck 10 minutes, mark and move on.","Study hardest topics when your energy is highest.","Mix topics (interleaving) to improve learning.","Keep a ‘mistake log’ and revisit weekly.","Draw diagrams—visuals boost memory.","Record key formulas on a single cheat sheet.","Practice retrieval with blank paper.","Use apps only as tools, not distractions.","Test yourself right after learning and again tomorrow.","Explain topics aloud as if tutoring.","Study groups: compare methods, not just answers.","Eat light, hydrate—avoid sugar crashes.","Schedule rewards after sessions to stay motivated.","Start with a 2‑minute ‘just start’ rule to beat procrastination.","Keep your desk clear; clutter drains focus.","Rewrite notes into concise one‑pagers.","Create mnemonics for tricky lists.","Use margins to note ‘why’ beside each step.","Color‑code by concept, not by aesthetic.","Pair a boring task with a favorite drink or playlist.","Track progress daily to see momentum.","Ask ‘what would this look like on the exam?’","Study near natural light to stay alert.","Prioritize understanding over memorizing first.","Take a 10‑minute walk to refresh concentration.","Set phone to Do Not Disturb while studying.","Use the Cornell note method and review weekly.","Start assignments early; first drafts are messy.","Check units and assumptions in every problem.","Re‑solve missed problems without looking.","Keep a separate formula book.","Review the syllabus—study what’s assessed.","End sessions by planning the next one.","Believe in progress, not perfection."];
+    function randFrom(a){ return a[Math.floor(Math.random()*a.length)]; }
+    function showRandom(kind){ byId('chatOutput').textContent = (kind==='joke'? randFrom(jokes): randFrom(tips)); showToast(kind==='joke'?'😄 Joke shown':'📚 Study tip shown'); }
+
+    /* Sleep */
+    var SKEY='sleep.v1';
+    function getSleep(){ var s=storeGet(SKEY); try{ return s? JSON.parse(s): []; }catch(e){ return []; } }
+    function setSleep(list){ storeSet(SKEY, JSON.stringify(list)); renderSleep(); }
+    function durationHours(a,b){ var ms=(new Date(b)-new Date(a)); return ms>0? (ms/36e5):0; }
+    function saveSleep(){ var bed=byId('sleepBed').value, wake=byId('sleepWake').value, q=+byId('sleepQuality').value, notes=byId('sleepNotes').value.trim(); if(!bed||!wake){ showToast('⚠️ Enter bedtime and wake time'); return; } var h=+durationHours(bed,wake).toFixed(2); var list=getSleep(); list.unshift({bed:bed,wake:wake,q:q,notes:notes,h:h,ts:Date.now()}); setSleep(list.slice(0,100)); byId('sleepNotes').value=''; showToast('✅ Sleep entry saved'); }
+    function clearSleep(){ if(confirm('Delete all sleep entries?')){ setSleep([]); showToast('🧹 Sleep log cleared'); } }
+    function delSleep(i){ var list=getSleep(); list.splice(i,1); setSleep(list); showToast('🗑️ Entry deleted'); }
+    function renderSleep(){ var list=getSleep(), box=byId('sleepList'); box.innerHTML=''; for(var i=0;i<list.length;i++){ var e=list[i]; var div=document.createElement('div'); div.className='item'; div.innerHTML='<b>'+new Date(e.bed).toLocaleString()+' → '+new Date(e.wake).toLocaleString()+'</b><br>Hours: <b>'+e.h.toFixed(2)+'</b> · Quality: <b>'+e.q+'</b><br><span class="muted">'+(e.notes||'')+'</span><div class="row-gap" style="margin-top:6px"><button class="btn small ghost" type="button" onclick="delSleep('+i+')">Delete</button></div>'; box.appendChild(div);} var last7=0; for(var j=0;j<Math.min(7,list.length);j++){ last7+=list[j].h||0; } byId('sleepStats').innerHTML='Total hrs (last 7 entries): <b>'+last7.toFixed(1)+'</b>'; }
+
+    /* Hydration */
+    var WGOAL='water.goal.v1';
+    function dKey(){ return 'water.now.v1:'+ (new Date()).toDateString(); }
+    function loadWater(){ var goal= +(storeGet(WGOAL)||0), now= +(storeGet(dKey())||0); byId('waterGoal').value=goal||2000; byId('waterGoalText').textContent=goal; byId('waterNow').textContent=now; byId('waterBar').style.width = (goal? Math.min(100, Math.round(now/goal*100)) : 0)+'%'; }
+    function setGoal(){ var v= +byId('waterGoal').value || 0; storeSet(WGOAL, v); loadWater(); showToast('🥤 Goal set to '+v+' ml'); }
+    function addWater(ml){ var key=dKey(); var now= +(storeGet(key)||0) + ml; storeSet(key, now); loadWater(); showToast('＋'+ml+' ml logged'); }
+    function resetWater(){ storeSet(dKey(), 0); loadWater(); showToast('Hydration reset'); }
+
+    /* To‑Do with repeating reminders */
+    var TKEY='todo.v1';
+    function getTasks(){ var s=storeGet(TKEY); try{ return s? JSON.parse(s): []; }catch(e){ return []; } }
+    function setTasks(list){ storeSet(TKEY, JSON.stringify(list)); renderTasks(); }
+    function addTask(){ var title=byId('todoTitle').value.trim(), due=byId('todoDue').value, every=+byId('todoEvery').value||0, notes=byId('todoNotes').value.trim(), star=byId('todoStar').checked; if(!title){ showToast('⚠️ Enter a task title'); return; } var id='t'+Date.now(); var t={id:id,title:title,due:due,notes:notes,star:star,done:false,every:every,createdAt:Date.now(),nextPing: every? Date.now()+every*60000 : 0}; var list=getTasks(); list.unshift(t); setTasks(list); byId('todoTitle').value=''; byId('todoDue').value=''; byId('todoEvery').value=''; byId('todoNotes').value=''; byId('todoStar').checked=false; showToast('✅ Task added'); }
+    function toggleDone(id){ var list=getTasks(); for(var i=0;i<list.length;i++){ if(list[i].id===id){ list[i].done=!list[i].done; if(list[i].done) list[i].nextPing=0; break; } } setTasks(list); }
+    function toggleStar(id){ var list=getTasks(); for(var i=0;i<list.length;i++){ if(list[i].id===id){ list[i].star=!list[i].star; break; } } setTasks(list); }
+    function delTask(id){ var list=getTasks(); var out=[]; for(var i=0;i<list.length;i++){ if(list[i].id!==id) out.push(list[i]); } setTasks(out); }
+    function clearDone(){ var list=getTasks(); var out=[]; for(var i=0;i<list.length;i++){ if(!list[i].done) out.push(list[i]); } setTasks(out); }
+    function clearAllTasks(){ if(confirm('Delete all tasks?')){ setTasks([]); } }
+    function renderTasks(){ var list=getTasks(), box=byId('todoList'); box.innerHTML=''; list.sort(function(a,b){ return (b.star-a.star) || ((new Date(a.due||0))-(new Date(b.due||0))) || (b.createdAt-a.createdAt); }); for(var i=0;i<list.length;i++){ var t=list[i]; var dueTxt=t.due? new Date(t.due).toLocaleString(): 'No due'; var row=document.createElement('div'); row.className='item'; row.innerHTML='<div class="row" style="gap:8px;align-items:center"><label style="display:flex;gap:8px;align-items:center;flex:1"><input type="checkbox" '+(t.done?'checked':'')+' onclick="toggleDone(\''+t.id+'\')"/><span class="'+(t.done?'strike':'')+'"><b>'+escapeHTML(t.title)+'</b></span></label><button class="btn small ghost" type="button" onclick="toggleStar(\''+t.id+'\')">'+(t.star?'★':'☆')+'</button><button class="btn small ghost" type="button" onclick="delTask(\''+t.id+'\')">✕</button></div><div class="row" style="margin-top:6px;gap:8px"><span class="pill">Due: '+dueTxt+'</span>'+(t.every? '<span class="pill">Every '+t.every+' min</span>':'')+'</div>'+(t.notes? '<div class="muted" style="margin-top:6px">'+escapeHTML(t.notes)+'</div>':''); box.appendChild(row);} byId('todoSummary').textContent = list.length+' task'+(list.length!==1?'s':''); }
+    setInterval(function(){ var list=getTasks(), changed=false, now=Date.now(); for(var i=0;i<list.length;i++){ var t=list[i]; if(t.done) continue; if(t.every && (!t.nextPing || now>=t.nextPing)){ t.nextPing = now + t.every*60000; changed=true; showToast('⏰ '+t.title); } if(!t.every && t.due){ var dueTs=+new Date(t.due); if(dueTs && now>=dueTs && !t._due){ t._due=true; changed=true; showToast('📌 Due: '+t.title); } } } if(changed) setTasks(list); }, 60000);
+
+    /* Calendar (month view + simple events) */
+    var CAL='calendar.v1';
+    function getEvts(){ var s=storeGet(CAL); try{ return s? JSON.parse(s): {}; }catch(e){ return {}; } }
+    function setEvts(obj){ storeSet(CAL, JSON.stringify(obj)); renderEvtList(); }
+    var calMonth = (new Date()).getMonth();
+    var calYear  = (new Date()).getFullYear();
+    function pad(n){ return (n<10? '0'+n: ''+n); }
+    function drawCalendar(){ var grid=byId('calGrid'); grid.innerHTML=''; var heads=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; for(var h=0;h<7;h++){ var c=document.createElement('div'); c.className='cal-cell cal-head'; c.textContent=heads[h]; grid.appendChild(c); } var first=new Date(calYear, calMonth,1); var start=first.getDay(); var days=new Date(calYear,calMonth+1,0).getDate(); for(var e=0;e<start;e++){ var emp=document.createElement('div'); emp.className='cal-cell'; emp.textContent=''; grid.appendChild(emp); } var today=new Date(); for(var d=1; d<=days; d++){ var cell=document.createElement('div'); cell.className='cal-cell'; var isToday=(d===today.getDate() && calMonth===today.getMonth() && calYear===today.getFullYear()); if(isToday) cell.className += ' cal-today'; cell.textContent=d; grid.appendChild(cell); } byId('calTitle').textContent = ['January','February','March','April','May','June','July','August','September','October','November','December'][calMonth] + ' ' + calYear; }
+    function shiftMonth(delta){ calMonth += delta; if(calMonth<0){ calMonth=11; calYear--; } else if(calMonth>11){ calMonth=0; calYear++; } drawCalendar(); }
+    function addEvent(){ var dt=byId('evtDate').value, txt=byId('evtText').value.trim(); if(!dt||!txt){ showToast('⚠️ Pick a date and text'); return; } var e=getEvts(); if(!e[dt]) e[dt]=[]; e[dt].push(txt); setEvts(e); byId('evtText').value=''; showToast('✅ Event added'); }
+    function renderEvtList(){ var list=getEvts(), box=byId('evtList'); box.innerHTML=''; var keys=[]; for(var k in list){ if(list.hasOwnProperty(k)) keys.push(k); } keys.sort(); for(var i=0;i<keys.length;i++){ var k=keys[i]; var d=document.createElement('div'); d.className='item'; var inner='<b>'+k+'</b><ul>'; for(var j=0;j<list[k].length;j++){ inner+='<li>'+escapeHTML(list[k][j])+'</li>'; } inner+='</ul>'; d.innerHTML=inner; box.appendChild(d); } }
+
+    /* Settings (basic theme/font only) */
+    var SCONF='settings.v1';
+    function applyTheme(mode){ document.body.className = (mode==='dark' ? 'theme-dark' : (mode==='purple' ? 'theme-purple' : '')); }
+    function applyFontSize(px){ document.documentElement.style.setProperty('--font-size', px+'px'); }
+    function applyFont(kind){ var f='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif'; if(kind==='serif') f='Georgia, Cambria, "Times New Roman", serif'; if(kind==='mono') f='ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace'; if(kind==='inter') f='"Inter", "Segoe UI", Roboto, system-ui, sans-serif'; if(kind==='poppins') f='"Poppins", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif'; if(kind==='osans') f='"Open Sans", Arial, Helvetica, sans-serif'; if(kind==='nunito') f='"Nunito", Verdana, Geneva, sans-serif'; if(kind==='robotoslab') f='"Roboto Slab", Cambria, Georgia, serif'; if(kind==='merriweather') f='"Merriweather", "Times New Roman", serif'; if(kind==='sourcesans') f='"Source Sans 3", "Source Sans Pro", Helvetica, Arial, sans-serif'; document.documentElement.style.setProperty('--font', f); }
+    function saveSettings(){ var cfg={ theme:byId('themeSel').value, size:byId('fontSizeSel').value, font:byId('fontSel').value }; storeSet(SCONF, JSON.stringify(cfg)); applyTheme(cfg.theme); applyFontSize(cfg.size); applyFont(cfg.font); showToast('✅ Settings saved'); }
+    function resetSettings(){ storeSet(SCONF, ''); byId('themeSel').value='light'; byId('fontSizeSel').value='16'; byId('fontSel').value='system'; applyTheme('light'); applyFontSize(16); applyFont('system'); showToast('↩️ Settings reset'); }
+    function loadSettings(){ var s=storeGet(SCONF); if(!s){ applyTheme('light'); return; } try{ var cfg=JSON.parse(s); byId('themeSel').value=cfg.theme||'light'; byId('fontSizeSel').value=cfg.size||'16'; byId('fontSel').value=cfg.font||'system'; applyTheme(cfg.theme||'light'); applyFontSize(cfg.size||16); applyFont(cfg.font||'system'); }catch(e){} }
+
+    /* Init */
+    function init(){ loadSettings(); renderSleep(); loadWater(); renderTasks(); drawCalendar(); renderEvtList(); }
+  </script>
+</body>
+</html>
